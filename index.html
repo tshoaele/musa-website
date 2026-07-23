@@ -1,170 +1,358 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Musa Tshoaele | Real. Reflective. Relatable.</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f9f9f9;
-      color: #222;
-      line-height: 1.6;
-    }
-    header {
-      background: #111;
-      color: white;
-      padding: 2rem;
-      text-align: center;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 2.5rem;
-    }
-    header p {
-      margin-top: 0.5rem;
-      font-size: 1.2rem;
-    }
-    nav {
-      background: #222;
-      padding: 0.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1rem;
-    }
-    nav a {
-      color: white;
-      text-decoration: none;
-    }
-    main {
-      padding: 2rem;
-      max-width: 960px;
-      margin: auto;
-    }
-    section {
-      margin-bottom: 3rem;
-    }
-    section h2 {
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
-    }
-    .blog-post, .portfolio-item {
-      background: white;
-      padding: 1rem;
-      margin-bottom: 1.5rem;
-      border-left: 4px solid #333;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    }
-    .blog-post h3, .portfolio-item h3 {
-      margin-top: 0;
-    }
-    footer {
-      background: #111;
-      color: white;
-      text-align: center;
-      padding: 1rem;
-    }
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 2rem;
-      }
-      main {
-        padding: 1rem;
-      }
-      nav {
-        flex-direction: column;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vuja Tsoaela</title>
+<meta name="description" content="Tools, prompt packs, and writing from Vuja Tsoaela.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gunmetal:#2B2D30;
+    --gunmetal-dark:#232427;
+    --gunmetal-deep:#1B1C1E;
+    --silver-bright:#D8D9DB;
+    --silver-mid:#A9ABAF;
+    --silver-dim:#75777B;
+    --hairline:#45474B;
+    --carve-light:rgba(255,255,255,0.10);
+    --carve-dark:rgba(0,0,0,0.55);
+  }
+  *{box-sizing:border-box;}
+  html{background:var(--gunmetal);}
+  body{
+    margin:0;
+    background:var(--gunmetal);
+    color:var(--silver-bright);
+    font-family:"Jost", Arial, -apple-system, sans-serif;
+    font-weight:300;
+    line-height:1.65;
+    font-size:16px;
+  }
+  a{color:var(--silver-bright);}
+  a:focus-visible, button:focus-visible{outline:1px solid var(--silver-mid); outline-offset:3px;}
+
+  .wrap{max-width:880px; margin:0 auto; padding:0 1.5rem;}
+
+  .engraved{
+    font-family:"Cinzel", serif;
+    text-transform:uppercase;
+    color:var(--silver-bright);
+    text-shadow:
+      -1px -1px 0 var(--carve-dark),
+      1px 1px 0 var(--carve-light);
+  }
+
+  header{
+    padding:5rem 0 3.5rem 0;
+    border-bottom:2px solid var(--gunmetal-deep);
+    box-shadow:0 1px 0 var(--carve-light);
+  }
+  .kicker{
+    font-family:"Cinzel", serif;
+    font-size:0.68rem;
+    letter-spacing:0.42em;
+    font-weight:600;
+    color:var(--silver-dim);
+    margin:0 0 1.5rem 0;
+  }
+  header h1{
+    font-size:2.6rem;
+    font-weight:700;
+    letter-spacing:0.08em;
+    margin:0 0 1rem 0;
+    line-height:1.25;
+  }
+  header p{
+    margin:0;
+    color:var(--silver-dim);
+    max-width:52ch;
+    font-size:1rem;
+    letter-spacing:0.02em;
+  }
+
+  section{padding:3.5rem 0; border-bottom:2px solid var(--gunmetal-deep); box-shadow:0 1px 0 var(--carve-light);}
+  section h2{
+    font-family:"Cinzel", serif;
+    font-size:0.78rem;
+    letter-spacing:0.32em;
+    font-weight:600;
+    color:var(--silver-mid);
+    margin:0 0 2rem 0;
+  }
+
+  /* Tool cards */
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
+    gap:1.1rem;
+  }
+  .card{
+    background:linear-gradient(180deg, var(--gunmetal) 0%, var(--gunmetal-dark) 100%);
+    border:1px solid var(--gunmetal-deep);
+    border-radius:2px;
+    box-shadow:
+      inset 1px 1px 0 var(--carve-light),
+      inset -1px -1px 0 var(--carve-dark),
+      0 6px 14px rgba(0,0,0,0.35);
+    padding:1.4rem 1.3rem;
+    display:flex;
+    flex-direction:column;
+    gap:0.6rem;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover{
+    transform:translateY(-2px);
+    box-shadow:
+      inset 1px 1px 0 var(--carve-light),
+      inset -1px -1px 0 var(--carve-dark),
+      0 10px 20px rgba(0,0,0,0.45);
+  }
+  .card-name{
+    font-family:"Cinzel", serif;
+    font-weight:600;
+    font-size:0.92rem;
+    letter-spacing:0.03em;
+    color:var(--silver-bright);
+  }
+  .card-desc{
+    color:var(--silver-dim);
+    font-size:0.86rem;
+    letter-spacing:0.01em;
+    flex:1;
+  }
+  .card-link{
+    align-self:flex-start;
+    font-family:"Cinzel", serif;
+    font-size:0.66rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--silver-mid);
+    border-bottom:1px solid var(--hairline);
+    padding-bottom:2px;
+    transition:color 0.2s ease, border-color 0.2s ease;
+  }
+  .card-link:hover{color:var(--silver-bright); border-color:var(--silver-bright);}
+
+  ul.list{list-style:none; margin:0; padding:0;}
+  ul.list li{
+    padding:1.15rem 0;
+    border-bottom:1px solid var(--gunmetal-deep);
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:1.5rem;
+    flex-wrap:wrap;
+  }
+  ul.list li:last-child{border-bottom:none;}
+  .item-name{
+    font-family:"Cinzel", serif;
+    font-weight:600;
+    font-size:0.92rem;
+    letter-spacing:0.03em;
+    color:var(--silver-bright);
+  }
+  .item-desc{
+    color:var(--silver-dim);
+    font-size:0.86rem;
+    display:block;
+    margin-top:0.25rem;
+    letter-spacing:0.01em;
+  }
+  .item-link{
+    font-family:"Cinzel", serif;
+    font-size:0.66rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    white-space:nowrap;
+    text-decoration:none;
+    color:var(--silver-mid);
+    border-bottom:1px solid var(--hairline);
+    padding-bottom:2px;
+    transition:color 0.2s ease, border-color 0.2s ease;
+  }
+  .item-link:hover{color:var(--silver-bright); border-color:var(--silver-bright);}
+  .item-main{flex:1; min-width:200px;}
+
+  .price{font-family:"Cinzel", serif; font-size:0.72rem; letter-spacing:0.08em; color:var(--silver-dim); white-space:nowrap;}
+  .free{
+    font-family:"Cinzel", serif;
+    font-size:0.62rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--silver-dim);
+    border:1px solid var(--hairline);
+    padding:0.14rem 0.45rem;
+    margin-left:0.6rem;
+    border-radius:1px;
+  }
+
+  footer{padding:3.5rem 0 4rem 0;}
+  footer .links a{
+    margin-right:1.6rem;
+    font-family:"Cinzel", serif;
+    font-size:0.7rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--silver-mid);
+    border-bottom:1px solid var(--hairline);
+    padding-bottom:2px;
+    transition:color 0.2s ease, border-color 0.2s ease;
+  }
+  footer .links a:hover{color:var(--silver-bright); border-color:var(--silver-bright);}
+  footer .signoff{
+    margin-top:2.2rem;
+    font-family:"Cinzel", serif;
+    font-size:0.68rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--silver-dim);
+  }
+
+  @media (max-width:600px){
+    header h1{font-size:1.9rem;}
+    .card-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:420px){
+    .card-grid{grid-template-columns:1fr;}
+  }
+</style>
 </head>
 <body>
-  <header>
-    <h1>Musa Tshoaele</h1>
-    <p>Introspective storyteller | Tech explainer | Builder of weird, real shit</p>
-  </header>
 
-  <nav>
-    <a href="#about">About</a>
-    <a href="#content">Content</a>
-    <a href="#projects">Projects</a>
-    <a href="#portfolio">Portfolio</a>
-    <a href="#blog">Blog</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<header class="wrap">
+  <p class="kicker">Vuja Tsoaela</p>
+  <h1 class="engraved">Built to run clean</h1>
+  <p>Tools, prompt packs, and writing. Built one at a time.</p>
+</header>
 
-  <main>
-    <section id="about">
-      <h2>About Me</h2>
-      <p>I write like I speak. Blunt, reflective, emotional, a little messy. I share what I learn, what breaks me, what builds me. I talk about growth, tech, money, and anime — all through the lens of someone trying to make sense of this world in real-time.</p>
-    </section>
+<main class="wrap">
 
-    <section id="content">
-      <h2>My Daily Content</h2>
-      <ul>
-        <li>🔹 <strong>LinkedIn</strong>: Raw, honest takes on business, tech, and mindset</li>
-        <li>🔹 <strong>TikTok</strong>: Visual breakdowns of cool tools and concepts</li>
-        <li>🔹 <strong>Blog</strong>: Deeper reflections and unfiltered stories</li>
-        <li>🔹 <strong>WhatsApp Status</strong>: Bits of real life, rants, memes, and moments</li>
-      </ul>
-    </section>
-
-    <section id="projects">
-      <h2>Current Work</h2>
-      <ul>
-        <li>⚡ Helping vendors and spaza shops sell electricity and airtime using Ideal Prepaid's MPOS terminal</li>
-        <li>⚡ Creating awareness around smart meter solutions with Hexing</li>
-        <li>⚡ Posting daily to grow brand, trust, and community</li>
-        <li>⚡ Exploring anime-inspired tech characters in a futuristic Tokyo</li>
-      </ul>
-    </section>
-
-    <section id="portfolio">
-      <h2>Portfolio</h2>
-      <div class="portfolio-item">
-        <h3>📌 TikTok: "How to turn your spaza into a prepaid powerhouse"</h3>
-        <p>Short video breaking down the Ideal Prepaid terminal and how vendors can sell electricity and airtime fast.</p>
+  <section aria-labelledby="tools-h">
+    <h2 id="tools-h">Tools</h2>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-name">Water Step Calculator</span>
+        <span class="card-desc">Body corporate water token calculator, 8-step tariff.</span>
+        <a class="card-link" href="#">Open</a>
       </div>
-      <div class="portfolio-item">
-        <h3>📌 LinkedIn Post: "Being broke taught me more than business school ever did"</h3>
-        <p>Reflective post on financial resilience, personal branding, and why vulnerability is profitable.</p>
+      <div class="card">
+        <span class="card-name">Arrears Calculator</span>
+        <span class="card-desc">Quick arrears breakdown for account queries.</span>
+        <a class="card-link" href="#">Open</a>
       </div>
-      <div class="portfolio-item">
-        <h3>📌 WhatsApp Status: Daily behind-the-scenes</h3>
-        <p>Real-time mini updates on personal and professional progress, using humor, truth, and heart.</p>
+      <div class="card">
+        <span class="card-name">Prepaid Unit Calculator</span>
+        <span class="card-desc">Converts prepaid electricity payments into units.</span>
+        <a class="card-link" href="#">Open</a>
       </div>
-    </section>
+      <div class="card">
+        <span class="card-name">Meter Reference App</span>
+        <span class="card-desc">Reference for Hexing, Landis &amp; Gyr, Conlog, Sensus and more.</span>
+        <a class="card-link" href="#">Open</a>
+      </div>
+      <div class="card">
+        <span class="card-name">Troubleshooting Manual</span>
+        <span class="card-desc">613-entry searchable manual with filtering.</span>
+        <a class="card-link" href="#">Open</a>
+      </div>
+      <div class="card">
+        <span class="card-name">CV Tailor</span>
+        <span class="card-desc">Tailors a CV to a job description.</span>
+        <a class="card-link" href="#">Open</a>
+      </div>
+      <div class="card">
+        <span class="card-name">Sethu Speaks</span>
+        <span class="card-desc">AAC communication app built for a family member.</span>
+        <a class="card-link" href="#">Open</a>
+      </div>
+      <div class="card">
+        <span class="card-name">Anime Identity Engine</span>
+        <span class="card-desc">Turns a description into an anime character concept.</span>
+        <a class="card-link" href="#">Open</a>
+      </div>
+    </div>
+  </section>
 
-    <section id="blog">
-      <h2>Blog</h2>
-      <div class="blog-post">
-        <h3>“Shit hurts, but I keep showing up”</h3>
-        <p>I don’t have it all together. Most days, I’m winging it. But I show up. And that’s where things shift. Not in perfect planning, but in messy, honest consistency.</p>
-      </div>
-      <div class="blog-post">
-        <h3>“The day I almost gave up on everything”</h3>
-        <p>I was broke. Tired. Burnt. I looked at my dreams and almost said, fuck it. But I didn’t. Because something in me still believed I could make it work. Somehow. So I wrote this, in case you’re there too.</p>
-      </div>
-      <div class="blog-post">
-        <h3>“AI, anime, and the future of storytelling”</h3>
-        <p>What if your favourite AI tools were characters in a futuristic Tokyo? Yeah, I’m building that. And it’s weird. But it feels like me. So I’m going all in.</p>
-      </div>
-    </section>
+  <section aria-labelledby="packs-h">
+    <h2 id="packs-h">Prompt packs</h2>
+    <ul class="list">
+      <li>
+        <div class="item-main">
+          <span class="item-name">Vol. 1<span class="free">Free</span></span>
+          <span class="item-desc">Core anime prompt structures to learn the format.</span>
+        </div>
+        <a class="item-link" href="#">Get it</a>
+      </li>
+      <li>
+        <div class="item-main">
+          <span class="item-name">Vol. 2</span>
+          <span class="item-desc">Expanded prompt set, more character and scene variety.</span>
+        </div>
+        <span class="price">$2</span>
+        <a class="item-link" href="#">Get it</a>
+      </li>
+      <li>
+        <div class="item-main">
+          <span class="item-name">Vol. 3</span>
+          <span class="item-desc">Finer control over style and mood.</span>
+        </div>
+        <span class="price">$2</span>
+        <a class="item-link" href="#">Get it</a>
+      </li>
+      <li>
+        <div class="item-main">
+          <span class="item-name">Build The Character</span>
+          <span class="item-desc">Short PDF course on prompt engineering for anime AI art.</span>
+        </div>
+        <a class="item-link" href="#">Get it</a>
+      </li>
+    </ul>
+  </section>
 
-    <section id="contact">
-      <h2>Contact Me</h2>
-      <p>If it feels aligned, reach out. Collaborations, ideas, projects — or just to say what's up.</p>
-      <p>Email: <a href="mailto:musatshoaele@gmail.com">musatshoaele@gmail.com</a></p>
-      <p>LinkedIn: <a href="https://www.linkedin.com/in/musatshoaele" target="_blank">linkedin.com/in/musatshoaele</a></p>
-    </section>
-  </main>
+  <section aria-labelledby="blog-h">
+    <h2 id="blog-h">Recent writing</h2>
+    <!-- Edit these three by hand whenever you publish something new on tshoaele.wordpress.com -->
+    <ul class="list">
+      <li>
+        <div class="item-main">
+          <span class="item-name">Post title goes here</span>
+          <span class="item-desc">One line excerpt from the post goes here.</span>
+        </div>
+        <a class="item-link" href="https://tshoaele.wordpress.com/">Read</a>
+      </li>
+      <li>
+        <div class="item-main">
+          <span class="item-name">Post title goes here</span>
+          <span class="item-desc">One line excerpt from the post goes here.</span>
+        </div>
+        <a class="item-link" href="https://tshoaele.wordpress.com/">Read</a>
+      </li>
+      <li>
+        <div class="item-main">
+          <span class="item-name">Post title goes here</span>
+          <span class="item-desc">One line excerpt from the post goes here.</span>
+        </div>
+        <a class="item-link" href="https://tshoaele.wordpress.com/">Read</a>
+      </li>
+    </ul>
+  </section>
 
-  <footer>
-    <p>&copy; 2025 Musa Tshoaele. Built with reflection and no bullshit.</p>
-  </footer>
+</main>
+
+<footer class="wrap">
+  <div class="links">
+    <a href="https://github.com/tshoaele" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://tshoaele.wordpress.com/" target="_blank" rel="noopener">Blog</a>
+    <a href="#" target="_blank" rel="noopener">Gumroad</a>
+    <a href="#" target="_blank" rel="noopener">Threads</a>
+  </div>
+  <p class="signoff">Vuja Tsoaela</p>
+</footer>
+
 </body>
 </html>
