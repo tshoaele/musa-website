@@ -19,6 +19,7 @@
     --hairline:#45474B;
     --carve-light:rgba(255,255,255,0.10);
     --carve-dark:rgba(0,0,0,0.55);
+    --weight-strong:600;
   }
   *{box-sizing:border-box;}
   html,body{height:100%;}
@@ -60,7 +61,7 @@
     font-family:"Cinzel", serif;
     font-size:0.68rem;
     letter-spacing:0.42em;
-    font-weight:600;
+    font-weight:var(--weight-strong);
     color:var(--silver-dim);
     margin:0 0 1.5rem 0;
   }
@@ -78,11 +79,13 @@
     font-size:1rem;
     letter-spacing:0.02em;
   }
-  .intro .links a{
-    margin-right:1.6rem;
+
+  /* Shared link-tab styling: intro nav links, card links, and list item links
+     all rendered the same way. Combined here instead of repeated three times. */
+  .intro .links a,
+  .card-link,
+  .item-link{
     font-family:"Cinzel", serif;
-    font-size:0.7rem;
-    letter-spacing:0.18em;
     text-transform:uppercase;
     text-decoration:none;
     color:var(--silver-mid);
@@ -90,7 +93,14 @@
     padding-bottom:2px;
     transition:color 0.2s ease, border-color 0.2s ease;
   }
-  .intro .links a:hover{color:var(--silver-bright); border-color:var(--silver-bright);}
+  .intro .links a:hover,
+  .card-link:hover,
+  .item-link:hover{color:var(--silver-bright); border-color:var(--silver-bright);}
+  .intro .links a{margin-right:1.6rem; font-size:0.7rem; letter-spacing:0.18em;}
+  .card-link,
+  .item-link{font-size:0.66rem; letter-spacing:0.2em;}
+  .card-link{align-self:flex-start;}
+  .item-link{white-space:nowrap;}
 
   /* Carousel area, takes remaining height below the fixed intro */
   .carousel-area{
@@ -107,9 +117,9 @@
     scroll-snap-type:x mandatory;
     scroll-behavior:smooth;
     -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
   }
   .carousel::-webkit-scrollbar{display:none;}
-  .carousel{scrollbar-width:none;}
 
   .panel{
     flex:0 0 100%;
@@ -126,7 +136,7 @@
     font-family:"Cinzel", serif;
     font-size:0.78rem;
     letter-spacing:0.32em;
-    font-weight:600;
+    font-weight:var(--weight-strong);
     color:var(--silver-mid);
     margin:0 0 2rem 0;
   }
@@ -158,9 +168,12 @@
       inset -1px -1px 0 var(--carve-dark),
       0 10px 20px rgba(0,0,0,0.45);
   }
-  .card-name{
+
+  /* Card name and item name render identically, combined into one rule */
+  .card-name,
+  .item-name{
     font-family:"Cinzel", serif;
-    font-weight:600;
+    font-weight:var(--weight-strong);
     font-size:0.92rem;
     letter-spacing:0.03em;
     color:var(--silver-bright);
@@ -171,19 +184,6 @@
     letter-spacing:0.01em;
     flex:1;
   }
-  .card-link{
-    align-self:flex-start;
-    font-family:"Cinzel", serif;
-    font-size:0.66rem;
-    letter-spacing:0.2em;
-    text-transform:uppercase;
-    text-decoration:none;
-    color:var(--silver-mid);
-    border-bottom:1px solid var(--hairline);
-    padding-bottom:2px;
-    transition:color 0.2s ease, border-color 0.2s ease;
-  }
-  .card-link:hover{color:var(--silver-bright); border-color:var(--silver-bright);}
 
   ul.list{list-style:none; margin:0; padding:0;}
   ul.list li{
@@ -196,13 +196,6 @@
     flex-wrap:wrap;
   }
   ul.list li:last-child{border-bottom:none;}
-  .item-name{
-    font-family:"Cinzel", serif;
-    font-weight:600;
-    font-size:0.92rem;
-    letter-spacing:0.03em;
-    color:var(--silver-bright);
-  }
   .item-desc{
     color:var(--silver-dim);
     font-size:0.86rem;
@@ -210,19 +203,6 @@
     margin-top:0.25rem;
     letter-spacing:0.01em;
   }
-  .item-link{
-    font-family:"Cinzel", serif;
-    font-size:0.66rem;
-    letter-spacing:0.2em;
-    text-transform:uppercase;
-    white-space:nowrap;
-    text-decoration:none;
-    color:var(--silver-mid);
-    border-bottom:1px solid var(--hairline);
-    padding-bottom:2px;
-    transition:color 0.2s ease, border-color 0.2s ease;
-  }
-  .item-link:hover{color:var(--silver-bright); border-color:var(--silver-bright);}
   .item-main{flex:1; min-width:200px;}
 
   .price{font-family:"Cinzel", serif; font-size:0.72rem; letter-spacing:0.08em; color:var(--silver-dim); white-space:nowrap;}
