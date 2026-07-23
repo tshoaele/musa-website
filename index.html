@@ -21,7 +21,7 @@
     --carve-dark:rgba(0,0,0,0.55);
   }
   *{box-sizing:border-box;}
-  html{background:var(--gunmetal);}
+  html,body{height:100%;}
   body{
     margin:0;
     background:var(--gunmetal);
@@ -30,6 +30,10 @@
     font-weight:300;
     line-height:1.65;
     font-size:16px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    height:100vh;
   }
   a{color:var(--silver-bright);}
   a:focus-visible, button:focus-visible{outline:1px solid var(--silver-mid); outline-offset:3px;}
@@ -45,8 +49,10 @@
       1px 1px 0 var(--carve-light);
   }
 
-  header{
-    padding:5rem 0 3.5rem 0;
+  /* Fixed intro header, not part of the carousel */
+  .intro{
+    flex:0 0 auto;
+    padding:2.6rem 0 1.8rem 0;
     border-bottom:2px solid var(--gunmetal-deep);
     box-shadow:0 1px 0 var(--carve-light);
   }
@@ -58,22 +64,64 @@
     color:var(--silver-dim);
     margin:0 0 1.5rem 0;
   }
-  header h1{
-    font-size:2.6rem;
+  .intro h1{
+    font-size:2.4rem;
     font-weight:700;
     letter-spacing:0.08em;
     margin:0 0 1rem 0;
     line-height:1.25;
   }
-  header p{
-    margin:0;
+  .intro p{
+    margin:0 0 1.6rem 0;
     color:var(--silver-dim);
     max-width:52ch;
     font-size:1rem;
     letter-spacing:0.02em;
   }
+  .intro .links a{
+    margin-right:1.6rem;
+    font-family:"Cinzel", serif;
+    font-size:0.7rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--silver-mid);
+    border-bottom:1px solid var(--hairline);
+    padding-bottom:2px;
+    transition:color 0.2s ease, border-color 0.2s ease;
+  }
+  .intro .links a:hover{color:var(--silver-bright); border-color:var(--silver-bright);}
 
-  section{padding:3.5rem 0; border-bottom:2px solid var(--gunmetal-deep); box-shadow:0 1px 0 var(--carve-light);}
+  /* Carousel area, takes remaining height below the fixed intro */
+  .carousel-area{
+    position:relative;
+    flex:1 1 auto;
+    overflow:hidden;
+  }
+  .carousel{
+    display:flex;
+    height:100%;
+    width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;
+  }
+  .carousel::-webkit-scrollbar{display:none;}
+  .carousel{scrollbar-width:none;}
+
+  .panel{
+    flex:0 0 100%;
+    width:100%;
+    height:100%;
+    scroll-snap-align:start;
+    overflow-y:auto;
+    display:flex;
+    align-items:flex-start;
+  }
+  .panel-inner{width:100%; padding:2.6rem 0;}
+
   section h2{
     font-family:"Cinzel", serif;
     font-size:0.78rem;
@@ -190,32 +238,51 @@
     border-radius:1px;
   }
 
-  footer{padding:3.5rem 0 4rem 0;}
-  footer .links a{
-    margin-right:1.6rem;
-    font-family:"Cinzel", serif;
-    font-size:0.7rem;
-    letter-spacing:0.18em;
-    text-transform:uppercase;
-    text-decoration:none;
+  /* Arrow navigation, scoped to the carousel area */
+  .nav-arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:linear-gradient(180deg, var(--gunmetal) 0%, var(--gunmetal-dark) 100%);
+    border:1px solid var(--hairline);
+    box-shadow:
+      inset 1px 1px 0 var(--carve-light),
+      inset -1px -1px 0 var(--carve-dark),
+      0 6px 14px rgba(0,0,0,0.4);
     color:var(--silver-mid);
-    border-bottom:1px solid var(--hairline);
-    padding-bottom:2px;
-    transition:color 0.2s ease, border-color 0.2s ease;
+    font-size:1.25rem;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:10;
+    transition:color 0.2s ease, transform 0.2s ease;
   }
-  footer .links a:hover{color:var(--silver-bright); border-color:var(--silver-bright);}
-  footer .signoff{
-    margin-top:2.2rem;
+  .nav-arrow:hover{color:var(--silver-bright); transform:translateY(-50%) scale(1.06);}
+  .nav-arrow.prev{left:1rem;}
+  .nav-arrow.next{right:1rem;}
+
+  .panel-index{
+    position:absolute;
+    bottom:1rem;
+    left:50%;
+    transform:translateX(-50%);
     font-family:"Cinzel", serif;
-    font-size:0.68rem;
-    letter-spacing:0.3em;
-    text-transform:uppercase;
+    font-size:0.62rem;
+    letter-spacing:0.28em;
     color:var(--silver-dim);
+    z-index:10;
   }
 
   @media (max-width:600px){
-    header h1{font-size:1.9rem;}
+    .intro h1{font-size:1.9rem;}
     .card-grid{grid-template-columns:1fr 1fr;}
+    .nav-arrow{width:40px; height:40px; font-size:1.05rem;}
+    .nav-arrow.prev{left:0.4rem;}
+    .nav-arrow.next{right:0.4rem;}
   }
   @media (max-width:420px){
     .card-grid{grid-template-columns:1fr;}
@@ -224,135 +291,190 @@
 </head>
 <body>
 
-<header class="wrap">
+<div class="intro wrap">
   <p class="kicker">Vuja Tsoaela</p>
   <h1 class="engraved">Built to run clean</h1>
   <p>Tools, prompt packs, and writing. Built one at a time.</p>
-</header>
-
-<main class="wrap">
-
-  <section aria-labelledby="tools-h">
-    <h2 id="tools-h">Tools</h2>
-    <div class="card-grid">
-      <div class="card">
-        <span class="card-name">Water Step Calculator</span>
-        <span class="card-desc">Body corporate water token calculator, 8-step tariff.</span>
-        <a class="card-link" href="#">Open</a>
-      </div>
-      <div class="card">
-        <span class="card-name">Arrears Calculator</span>
-        <span class="card-desc">Quick arrears breakdown for account queries.</span>
-        <a class="card-link" href="#">Open</a>
-      </div>
-      <div class="card">
-        <span class="card-name">Prepaid Unit Calculator</span>
-        <span class="card-desc">Converts prepaid electricity payments into units.</span>
-        <a class="card-link" href="#">Open</a>
-      </div>
-      <div class="card">
-        <span class="card-name">Meter Reference App</span>
-        <span class="card-desc">Reference for Hexing, Landis &amp; Gyr, Conlog, Sensus and more.</span>
-        <a class="card-link" href="#">Open</a>
-      </div>
-      <div class="card">
-        <span class="card-name">Troubleshooting Manual</span>
-        <span class="card-desc">613-entry searchable manual with filtering.</span>
-        <a class="card-link" href="#">Open</a>
-      </div>
-      <div class="card">
-        <span class="card-name">CV Tailor</span>
-        <span class="card-desc">Tailors a CV to a job description.</span>
-        <a class="card-link" href="#">Open</a>
-      </div>
-      <div class="card">
-        <span class="card-name">Sethu Speaks</span>
-        <span class="card-desc">AAC communication app built for a family member.</span>
-        <a class="card-link" href="#">Open</a>
-      </div>
-      <div class="card">
-        <span class="card-name">Anime Identity Engine</span>
-        <span class="card-desc">Turns a description into an anime character concept.</span>
-        <a class="card-link" href="#">Open</a>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="packs-h">
-    <h2 id="packs-h">Prompt packs</h2>
-    <ul class="list">
-      <li>
-        <div class="item-main">
-          <span class="item-name">Vol. 1<span class="free">Free</span></span>
-          <span class="item-desc">Core anime prompt structures to learn the format.</span>
-        </div>
-        <a class="item-link" href="#">Get it</a>
-      </li>
-      <li>
-        <div class="item-main">
-          <span class="item-name">Vol. 2</span>
-          <span class="item-desc">Expanded prompt set, more character and scene variety.</span>
-        </div>
-        <span class="price">$2</span>
-        <a class="item-link" href="#">Get it</a>
-      </li>
-      <li>
-        <div class="item-main">
-          <span class="item-name">Vol. 3</span>
-          <span class="item-desc">Finer control over style and mood.</span>
-        </div>
-        <span class="price">$2</span>
-        <a class="item-link" href="#">Get it</a>
-      </li>
-      <li>
-        <div class="item-main">
-          <span class="item-name">Build The Character</span>
-          <span class="item-desc">Short PDF course on prompt engineering for anime AI art.</span>
-        </div>
-        <a class="item-link" href="#">Get it</a>
-      </li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="blog-h">
-    <h2 id="blog-h">Recent writing</h2>
-    <!-- Edit these three by hand whenever you publish something new on tshoaele.wordpress.com -->
-    <ul class="list">
-      <li>
-        <div class="item-main">
-          <span class="item-name">Post title goes here</span>
-          <span class="item-desc">One line excerpt from the post goes here.</span>
-        </div>
-        <a class="item-link" href="https://tshoaele.wordpress.com/">Read</a>
-      </li>
-      <li>
-        <div class="item-main">
-          <span class="item-name">Post title goes here</span>
-          <span class="item-desc">One line excerpt from the post goes here.</span>
-        </div>
-        <a class="item-link" href="https://tshoaele.wordpress.com/">Read</a>
-      </li>
-      <li>
-        <div class="item-main">
-          <span class="item-name">Post title goes here</span>
-          <span class="item-desc">One line excerpt from the post goes here.</span>
-        </div>
-        <a class="item-link" href="https://tshoaele.wordpress.com/">Read</a>
-      </li>
-    </ul>
-  </section>
-
-</main>
-
-<footer class="wrap">
   <div class="links">
     <a href="https://github.com/tshoaele" target="_blank" rel="noopener">GitHub</a>
     <a href="https://tshoaele.wordpress.com/" target="_blank" rel="noopener">Blog</a>
-    <a href="#" target="_blank" rel="noopener">Gumroad</a>
-    <a href="#" target="_blank" rel="noopener">Threads</a>
+    <a href="https://tshoaele.github.io/musa-website/#" target="_blank" rel="noopener">Gumroad</a>
+    <a href="https://tshoaele.github.io/musa-website/#" target="_blank" rel="noopener">Threads</a>
   </div>
-  <p class="signoff">Vuja Tsoaela</p>
-</footer>
+</div>
+
+<div class="carousel-area">
+  <button class="nav-arrow prev" id="prevBtn" aria-label="Previous section">&#8592;</button>
+  <button class="nav-arrow next" id="nextBtn" aria-label="Next section">&#8594;</button>
+  <div class="panel-index" id="panelIndex">1 / 3</div>
+
+  <div class="carousel" id="carousel">
+
+    <div class="panel">
+      <div class="panel-inner wrap">
+        <section aria-labelledby="tools-h" style="border:none;">
+          <h2 id="tools-h">Tools</h2>
+          <div class="card-grid">
+            <div class="card">
+              <span class="card-name">Water Step Calculator</span>
+              <span class="card-desc">Body corporate water token calculator, 8-step tariff.</span>
+              <a class="card-link" href="#">Open</a>
+            </div>
+            <div class="card">
+              <span class="card-name">Arrears Calculator</span>
+              <span class="card-desc">Quick arrears breakdown for account queries.</span>
+              <a class="card-link" href="#">Open</a>
+            </div>
+            <div class="card">
+              <span class="card-name">Prepaid Unit Calculator</span>
+              <span class="card-desc">Converts prepaid electricity payments into units.</span>
+              <a class="card-link" href="#">Open</a>
+            </div>
+            <div class="card">
+              <span class="card-name">Meter Reference App</span>
+              <span class="card-desc">Reference for Hexing, Landis &amp; Gyr, Conlog, Sensus and more.</span>
+              <a class="card-link" href="#">Open</a>
+            </div>
+            <div class="card">
+              <span class="card-name">Troubleshooting Manual</span>
+              <span class="card-desc">613-entry searchable manual with filtering.</span>
+              <a class="card-link" href="#">Open</a>
+            </div>
+            <div class="card">
+              <span class="card-name">CV Tailor</span>
+              <span class="card-desc">Tailors a CV to a job description.</span>
+              <a class="card-link" href="#">Open</a>
+            </div>
+            <div class="card">
+              <span class="card-name">Sethu Speaks</span>
+              <span class="card-desc">AAC communication app built for a family member.</span>
+              <a class="card-link" href="#">Open</a>
+            </div>
+            <div class="card">
+              <span class="card-name">Anime Identity Engine</span>
+              <span class="card-desc">Turns a description into an anime character concept.</span>
+              <a class="card-link" href="#">Open</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-inner wrap">
+        <section aria-labelledby="packs-h" style="border:none;">
+          <h2 id="packs-h">Prompt packs</h2>
+          <ul class="list">
+            <li>
+              <div class="item-main">
+                <span class="item-name">Vol. 1<span class="free">Free</span></span>
+                <span class="item-desc">Core anime prompt structures to learn the format.</span>
+              </div>
+              <a class="item-link" href="#">Get it</a>
+            </li>
+            <li>
+              <div class="item-main">
+                <span class="item-name">Vol. 2</span>
+                <span class="item-desc">Expanded prompt set, more character and scene variety.</span>
+              </div>
+              <span class="price">$2</span>
+              <a class="item-link" href="#">Get it</a>
+            </li>
+            <li>
+              <div class="item-main">
+                <span class="item-name">Vol. 3</span>
+                <span class="item-desc">Finer control over style and mood.</span>
+              </div>
+              <span class="price">$2</span>
+              <a class="item-link" href="#">Get it</a>
+            </li>
+            <li>
+              <div class="item-main">
+                <span class="item-name">Build The Character</span>
+                <span class="item-desc">Short PDF course on prompt engineering for anime AI art.</span>
+              </div>
+              <a class="item-link" href="#">Get it</a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-inner wrap">
+        <section aria-labelledby="blog-h" style="border:none;">
+          <h2 id="blog-h">Recent writing</h2>
+          <!-- Edit these three by hand whenever you publish something new on tshoaele.wordpress.com -->
+          <ul class="list">
+            <li>
+              <div class="item-main">
+                <span class="item-name">Post title goes here</span>
+                <span class="item-desc">One line excerpt from the post goes here.</span>
+              </div>
+              <a class="item-link" href="https://tshoaele.wordpress.com/">Read</a>
+            </li>
+            <li>
+              <div class="item-main">
+                <span class="item-name">Post title goes here</span>
+                <span class="item-desc">One line excerpt from the post goes here.</span>
+              </div>
+              <a class="item-link" href="https://tshoaele.wordpress.com/">Read</a>
+            </li>
+            <li>
+              <div class="item-main">
+                <span class="item-name">Post title goes here</span>
+                <span class="item-desc">One line excerpt from the post goes here.</span>
+              </div>
+              <a class="item-link" href="https://tshoaele.wordpress.com/">Read</a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const carousel = document.getElementById('carousel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const panelIndex = document.getElementById('panelIndex');
+  const panels = document.querySelectorAll('.panel');
+  const total = panels.length;
+  let current = 0;
+  let isJumping = false;
+
+  function updateUI(idx){
+    panelIndex.textContent = (idx + 1) + ' / ' + total;
+  }
+
+  function goTo(idx, smooth = true){
+    current = (idx + total) % total;
+    isJumping = true;
+    carousel.scrollTo({ left: current * carousel.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    updateUI(current);
+    setTimeout(() => { isJumping = false; }, smooth ? 500 : 50);
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  // Keep index in sync when the person swipes manually
+  let scrollTimeout;
+  carousel.addEventListener('scroll', () => {
+    if (isJumping) return;
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(() => {
+      current = Math.round(carousel.scrollLeft / carousel.clientWidth);
+      updateUI(current);
+    }, 80);
+  });
+
+  window.addEventListener('resize', () => goTo(current, false));
+
+  updateUI(current);
+</script>
 
 </body>
 </html>
